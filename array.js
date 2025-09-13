@@ -1,0 +1,32 @@
+/**
+ * Array utilities for lab
+ * @file 'arrays.js'
+ * @author '<Aman Thorat>'
+ */
+
+/**
+ * Sum all elements in array
+ * @param {number[]} arr - Array of numbers
+ * @returns {number} Sum of all elements
+ */
+
+export function sum(arr){
+    if (!Array.isArray(arr)){
+        throw new Error('Input must be an array');
+    }
+    return arr.reduce((acc, num) => acc + num, 0);
+}
+
+/**
+ * Calculate average of an array
+ * @param {number[]} arr - Array of numbers
+ * @returns {number} Sum of all elements
+ */
+
+export function average(arr){
+    if (!Array.isArray(arr) || arr.length === 0){
+        throw new Error('Input must be a non-empty array');
+    }
+    return sum(arr) / arr.length;
+}
+
