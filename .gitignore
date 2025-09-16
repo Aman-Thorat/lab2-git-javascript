@@ -1,1 +1,14 @@
+# Depenendencies - usually uou don't want to save the multitude of files npm may contain. There are exceptions though
 node_modules/
+
+# Enviroment - may contain passwords, API Keys, and other sensitive information
+.env
+
+# OS Files - system-specific files that are not useful outside the OS context and should not be shared
+
+.DS_Store
+Thumbs.db
+
+# Logs - watch out for info disclosure via logs
+
+*.log

@@ -41,6 +41,9 @@ export function countVowels(str) {
     if (typeof str !== 'string') {
         throw new Error ('Input must be a string.');
     }
+    if (str.length === 0) {
+        throw new Error('Cannot count vowels in an empty string');
+    }
     const vowels = 'aeiouAEIOU';
     let count = 0;
     for (let char of str) {

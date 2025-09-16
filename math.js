@@ -11,8 +11,11 @@
  * @returns {number} Sum of a and b
  */
 
-export function add(a,b) {
-    return (a + b);
+export function add(a, b) {
+    if ((typeof a !== 'number') || (typeof b !== 'number')) {
+        throw new Error("Add numbers only");
+    }
+    return a + b;
 }
 
 /**
@@ -23,6 +26,9 @@ export function add(a,b) {
  */
 
 export function subtract(a,b) {
+    if ((typeof a !== 'number') || (typeof b !== 'number')) {
+        throw new Error("Subtract numbers only");
+    }
     return (a - b);
 }
 
@@ -34,6 +40,9 @@ export function subtract(a,b) {
  */
 
 export function multiply(a,b) {
+    if ((typeof a !== 'number') || (typeof b !== 'number')) {
+        throw new Error("Mutiply numbers only");
+    }
     return (a * b);
 }
 
@@ -49,6 +58,9 @@ export function divide(a,b) {
     if (b === 0) {
         throw new Error('Cannot divide by 0');
     }
+    if ((typeof a !== 'number') || (typeof b !== 'number')) {
+        throw new Error("Divide numbers only");
+    }
     return (a / b);
 }
 
@@ -60,6 +72,10 @@ export function divide(a,b) {
  */
 
 export function power(base, exponent) {
+    if ((typeof base !== 'number') || (typeof exponent !== 'number')) {
+        throw new Error("Use power for numbers only");
+    }
+
     return Math.pow(base, exponent);
 }
 
@@ -74,6 +90,9 @@ export function sqrt(n) {
     if (n < 0) {
         throw new Error('Cannot calculate square root of negative number');
     }
+    if (typeof n !== 'number') {
+        throw new Error("Square root with numbers only");
+    }
     return Math.sqrt(n);
 }
 
@@ -87,6 +106,12 @@ export function sqrt(n) {
 export function factorial(n) {
     if (n < 0) {
         throw new Error('Factorial not defined for negative number');
+    }
+    if (typeof n !== 'number') {
+        throw new Error("Use factorial for numbers only");
+    }
+    if (!Number.isInteger(n)) {
+        throw new Error('Factorial only able for integers');
     }
     if (n === 0 || n === 1) return 1;
     let result = 1;
